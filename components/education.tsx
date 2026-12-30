@@ -102,7 +102,7 @@ export default function Education() {
               className="liquid-glass-lift p-6 sm:p-7 rounded-3xl grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-4 sm:gap-8 items-start"
             >
               <div className="space-y-1">
-                <span className="liquid-glass inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full">
+                <span className="glass-chip inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full">
                   {item.type}
                 </span>
                 <p className="text-xs text-muted-foreground">{item.period}</p>
@@ -159,7 +159,7 @@ export default function Education() {
                 className="liquid-glass-lift group p-6 rounded-3xl space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <div className="liquid-glass flex h-9 w-9 items-center justify-center rounded-xl text-foreground">
+                  <div className="glass-chip flex h-9 w-9 items-center justify-center rounded-xl text-foreground">
                     <Award size={18} />
                   </div>
                   <h4 className="text-sm font-bold text-foreground leading-snug">

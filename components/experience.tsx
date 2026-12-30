@@ -82,7 +82,7 @@ export default function Experience() {
                     <h3 className="text-lg font-bold text-foreground">{exp.title}</h3>
                     <p className="text-sm font-medium text-muted-foreground">{exp.company}</p>
                   </div>
-                  <span className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-muted-foreground sm:shrink-0">
+                  <span className="glass-chip rounded-full px-3.5 py-1 text-xs font-medium text-muted-foreground sm:shrink-0">
                     {exp.period}
                   </span>
                 </div>
@@ -103,7 +103,7 @@ export default function Experience() {
                     {exp.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="liquid-glass rounded-full px-3 py-0.5 text-xs font-medium text-foreground"
+                        className="glass-chip rounded-full px-3 py-0.5 text-xs font-medium text-foreground"
                       >
                         {tech}
                       </span>

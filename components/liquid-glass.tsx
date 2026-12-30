@@ -43,7 +43,7 @@ type LiquidGlassProps = {
 }
 
 const CLEAR_TINT =
-  "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.12) 100%)"
+  "linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.3) 100%)"
 
 /** Settings for text-heavy cards: frosted, no live refraction (too costly on big areas while scrolling). */
 export const panelGlass = {
@@ -51,7 +51,7 @@ export const panelGlass = {
   bezel: 22,
   refraction: 44,
   blur: 10,
-  tint: "linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.46) 50%, rgba(255,255,255,0.56) 100%)",
+  tint: "linear-gradient(180deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.6) 100%)",
 }
 
 function sdRoundRect(x: number, y: number, bx: number, by: number, r: number) {
@@ -113,8 +113,8 @@ export default function LiquidGlass({
   style,
   children,
   bezel = 14,
-  refraction = 34,
-  dispersion = 0.08,
+  refraction = 24,
+  dispersion = 0.03,
   blur = 0.5,
   tint,
   refract = true,
@@ -162,7 +162,7 @@ export default function LiquidGlass({
         refracting
           ? {
               ...style,
-              backdropFilter: `blur(${blur}px) url(#${filterId}) saturate(165%) brightness(1.06)`,
+              backdropFilter: `blur(${blur}px) url(#${filterId}) saturate(150%)`,
               background: tint ?? CLEAR_TINT,
             }
           : tint

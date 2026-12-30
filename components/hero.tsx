@@ -413,21 +413,13 @@ export default function Hero() {
                   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
-              className="relative isolate flex flex-wrap items-center gap-3"
+              className="flex flex-wrap items-center gap-2.5"
             >
-              {/* Colorful blobs behind the buttons so the liquid glass has something to bend */}
-              <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10">
-                <div className="absolute left-[11%] -top-5 h-32 w-52 bg-[radial-gradient(closest-side,rgba(56,189,248,0.75)_0%,rgba(59,130,246,0.45)_45%,transparent_100%)]" />
-                <div className="absolute left-[35%] top-0 h-28 w-48 bg-[radial-gradient(closest-side,rgba(232,121,249,0.65)_0%,rgba(251,113,133,0.45)_45%,transparent_100%)]" />
-                <div className="absolute left-[57%] -top-7 h-32 w-48 bg-[radial-gradient(closest-side,rgba(252,211,77,0.75)_0%,rgba(251,146,60,0.4)_45%,transparent_100%)]" />
-                <div className="absolute -left-3 top-8 h-28 w-44 bg-[radial-gradient(closest-side,rgba(110,231,183,0.65)_0%,rgba(45,212,191,0.4)_45%,transparent_100%)]" />
-                <div className="absolute left-[75%] top-2 h-28 w-40 bg-[radial-gradient(closest-side,rgba(129,140,248,0.65)_0%,rgba(167,139,250,0.4)_45%,transparent_100%)]" />
-              </div>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-all duration-200 shadow-md shadow-black/10 hover:shadow-lg active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-sm shadow-black/10 transition-[box-shadow,transform] duration-200 hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/60"
               >
-                Get In Touch
+                Get in Touch
                 <ArrowRight size={15} />
               </a>
 
@@ -446,7 +438,7 @@ export default function Hero() {
                 className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
               >
                 <Eye size={15} />
-                Preview CV
+                Résumé
               </LiquidGlass>
 
               <LiquidGlass
@@ -462,11 +454,12 @@ export default function Hero() {
               <LiquidGlass
                 as="button"
                 onClick={handleShare}
-                className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-                aria-label="Share portfolio"
+                type="button"
+                className="liquid-glass-hover inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+                aria-label={copied ? "Link copied" : "Share portfolio"}
+                title={copied ? "Link copied" : "Share portfolio"}
               >
-                {copied ? <Check size={15} className="text-emerald-500" /> : <Share2 size={15} />}
-                {copied ? "Copied!" : "Share"}
+                {copied ? <Check size={15} className="text-emerald-600" /> : <Share2 size={15} />}
               </LiquidGlass>
             </motion.div>
           </motion.div>
@@ -497,7 +490,7 @@ export default function Hero() {
               {/* Deep 3D Back Ambient Glow Layer */}
               <div
                 style={{ transform: "translateZ(-28px)" }}
-                className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-500/30 via-indigo-400/25 to-purple-500/30 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-slate-400/25 via-slate-300/20 to-blue-300/25 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500"
               />
 
               {/* Raised 3D Portrait Layer */}

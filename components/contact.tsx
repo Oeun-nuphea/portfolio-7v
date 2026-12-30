@@ -115,7 +115,7 @@ export default function Contact() {
                 }}
                 className="liquid-glass-lift group flex items-center gap-4 rounded-2xl p-4"
               >
-                <div className="liquid-glass flex shrink-0 h-10 w-10 items-center justify-center rounded-xl text-muted-foreground group-hover:text-foreground">
+                <div className="glass-chip flex shrink-0 h-10 w-10 items-center justify-center rounded-xl text-muted-foreground group-hover:text-foreground">
                   <Icon size={18} />
                 </div>
                 <div className="min-w-0">

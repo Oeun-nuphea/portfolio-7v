@@ -368,7 +368,7 @@ export default function Header() {
             <feDisplacementMap
               in="SourceGraphic"
               in2="smoothMap"
-              scale="26"
+              scale="7"
               xChannelSelector="R"
               yChannelSelector="G"
               result="dispR"
@@ -384,7 +384,7 @@ export default function Header() {
             <feDisplacementMap
               in="SourceGraphic"
               in2="smoothMap"
-              scale="20"
+              scale="6"
               xChannelSelector="R"
               yChannelSelector="G"
               result="dispG"
@@ -400,7 +400,7 @@ export default function Header() {
             <feDisplacementMap
               in="SourceGraphic"
               in2="smoothMap"
-              scale="14"
+              scale="5"
               xChannelSelector="R"
               yChannelSelector="G"
               result="dispB"
@@ -469,12 +469,12 @@ export default function Header() {
             <div
               style={{
                 backdropFilter:
-                  "url(#ios-liquid-glass-refraction) blur(0.8px) saturate(200%) contrast(1.04) brightness(1.02)",
-                WebkitBackdropFilter: "blur(1.5px) saturate(200%) contrast(1.04) brightness(1.02)",
+                  "url(#ios-liquid-glass-refraction) blur(6px) saturate(160%)",
+                WebkitBackdropFilter: "blur(8px) saturate(160%)",
                 background:
-                  "radial-gradient(100% 100% at 50% 50%, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.03) 70%, rgba(255, 255, 255, 0.18) 100%)",
+                  "radial-gradient(100% 100% at 50% 50%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.5) 70%, rgba(255, 255, 255, 0.6) 100%)",
                 boxShadow:
-                  "0 10px 28px -4px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.1), inset 0 0 10px rgba(255, 255, 255, 0.28), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.85), inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.7), inset 2.5px 0 5px rgba(56, 189, 248, 0.1), inset -2.5px 0 5px rgba(168, 85, 247, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.45)",
+                  "0 10px 28px -4px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.1), inset 0 0 10px rgba(255, 255, 255, 0.28), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.85), inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.45)",
               }}
               className="pointer-events-none absolute inset-0 z-0 rounded-full transform-gpu"
               aria-hidden="true"

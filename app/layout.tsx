@@ -135,10 +135,10 @@ export default function RootLayout({
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
           aria-hidden="true"
         >
-          <div className="absolute top-0 right-[18%] h-[620px] w-[620px] bg-[radial-gradient(closest-side,rgba(96,165,250,0.38)_0%,rgba(125,211,252,0.2)_45%,transparent_100%)]" />
-          <div className="absolute top-[28%] -left-56 h-[700px] w-[700px] bg-[radial-gradient(closest-side,rgba(165,180,252,0.38)_0%,rgba(240,171,252,0.2)_45%,transparent_100%)]" />
-          <div className="absolute top-[60%] -right-48 h-[600px] w-[600px] bg-[radial-gradient(closest-side,rgba(94,234,212,0.32)_0%,rgba(125,211,252,0.2)_45%,transparent_100%)]" />
-          <div className="absolute bottom-0 left-[28%] h-[560px] w-[560px] bg-[radial-gradient(closest-side,rgba(253,164,175,0.3)_0%,rgba(253,230,138,0.18)_45%,transparent_100%)]" />
+          <div className="absolute top-0 right-[18%] h-[620px] w-[620px] bg-[radial-gradient(closest-side,rgba(147,197,253,0.28)_0%,rgba(191,219,254,0.16)_45%,transparent_100%)]" />
+          <div className="absolute top-[28%] -left-56 h-[700px] w-[700px] bg-[radial-gradient(closest-side,rgba(165,180,252,0.24)_0%,rgba(199,210,254,0.14)_45%,transparent_100%)]" />
+          <div className="absolute top-[60%] -right-48 h-[600px] w-[600px] bg-[radial-gradient(closest-side,rgba(186,230,253,0.26)_0%,rgba(224,242,254,0.14)_45%,transparent_100%)]" />
+          <div className="absolute bottom-0 left-[28%] h-[560px] w-[560px] bg-[radial-gradient(closest-side,rgba(203,213,225,0.3)_0%,rgba(226,232,240,0.16)_45%,transparent_100%)]" />
           {/* Top edge fade to pure #ffffff so system status bar blends with zero seam */}
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white via-white/80 to-transparent" />
         </div>

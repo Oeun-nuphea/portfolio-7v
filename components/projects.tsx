@@ -135,7 +135,7 @@ export default function Projects() {
             <div className="flex flex-1 flex-col p-6 sm:p-7 space-y-5">
               <div className="space-y-3">
                 <div>
-                  <span className="liquid-glass inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full mb-2">
+                  <span className="glass-chip inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full mb-2">
                     {project.category}
                   </span>
                   <h4 className="text-lg font-bold text-foreground">
@@ -162,7 +162,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="liquid-glass rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                      className="glass-chip rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground"
                     >
                       {tech}
                     </span>

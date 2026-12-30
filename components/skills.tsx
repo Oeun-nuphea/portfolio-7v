@@ -103,7 +103,7 @@ export default function Skills() {
                         transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                       },
                     }}
-                    className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
+                    className="glass-chip rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
                   >
                     {skill}
                   </motion.span>
@@ -156,7 +156,7 @@ export default function Skills() {
                       transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
-                  className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
+                  className="glass-chip rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
                 >
                   {skill}
                 </motion.span>
@@ -185,7 +185,7 @@ export default function Skills() {
               {languages.map((lang) => (
                 <div
                   key={lang.language}
-                  className="liquid-glass rounded-2xl p-3.5 space-y-0.5"
+                  className="glass-chip rounded-2xl p-3.5 space-y-0.5"
                 >
                   <p className="text-sm font-semibold text-foreground">{lang.language}</p>
                   <p className="text-xs font-medium text-muted-foreground">{lang.level}</p>
