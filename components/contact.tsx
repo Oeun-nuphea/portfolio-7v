@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 import type { LucideIcon } from "lucide-react"
 import { Github, Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react"
 
@@ -96,7 +97,10 @@ export default function Contact() {
             const Icon = link.icon
 
             return (
-              <motion.a
+              <LiquidGlass
+                as={motion.a}
+                {...panelGlass}
+                bezel={16}
                 key={link.label}
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
@@ -109,9 +113,9 @@ export default function Contact() {
                     transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
                   },
                 }}
-                className="glass-panel group flex items-center gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-white/85 hover:shadow-lg"
+                className="liquid-glass-lift group flex items-center gap-4 rounded-2xl p-4"
               >
-                <div className="flex shrink-0 h-10 w-10 items-center justify-center rounded-xl bg-white/80 border border-white text-muted-foreground group-hover:text-foreground shadow-sm transition-colors duration-200">
+                <div className="liquid-glass flex shrink-0 h-10 w-10 items-center justify-center rounded-xl text-muted-foreground group-hover:text-foreground">
                   <Icon size={18} />
                 </div>
                 <div className="min-w-0">
@@ -122,7 +126,7 @@ export default function Contact() {
                     {link.value}
                   </p>
                 </div>
-              </motion.a>
+              </LiquidGlass>
             )
           })}
         </motion.div>

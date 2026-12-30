@@ -5,7 +5,8 @@ import type React from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion"
-import { Download, ArrowRight, Share2, Check, Eye, X, ExternalLink, Loader2, Heart } from "lucide-react"
+import LiquidGlass from "@/components/liquid-glass"
+import { Download, ArrowRight, Share2, Check, Eye, FileText, X, ExternalLink, Loader2, Heart } from "lucide-react"
 
 interface FloatingHeart {
   id: number
@@ -57,7 +58,36 @@ declare global {
 
 const PDFJS_SCRIPT_SRC = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
 const PDFJS_WORKER_SRC = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
-const CV_PDF_URL = "/OEUN NUPHEA.pdf"
+
+type PreviewDocKey = "cv" | "cover-letter"
+
+interface PreviewDocumentConfig {
+  label: string
+  title: string
+  url: string
+  downloadName: string
+  downloadLabel: string
+  loadingLabel: string
+}
+
+const PREVIEW_DOCUMENTS: Record<PreviewDocKey, PreviewDocumentConfig> = {
+  cv: {
+    label: "CV",
+    title: "Oeun Nuphea — CV",
+    url: "/OEUN NUPHEA.pdf",
+    downloadName: "OEUN NUPHEA.pdf",
+    downloadLabel: "Download CV",
+    loadingLabel: "Loading CV preview...",
+  },
+  "cover-letter": {
+    label: "Cover Letter",
+    title: "Oeun Nuphea — Cover Letter",
+    url: "/OEUN_NUPHEA_COVER_LETTER.pdf",
+    downloadName: "OEUN_NUPHEA_COVER_LETTER.pdf",
+    downloadLabel: "Download Letter",
+    loadingLabel: "Loading Cover Letter preview...",
+  },
+}
 
 function loadPdfJs(): Promise<PdfJsLib> {
   return new Promise((resolve, reject) => {
@@ -111,11 +141,11 @@ function loadPdfJs(): Promise<PdfJsLib> {
 
 export default function Hero() {
   const [copied, setCopied] = useState(false)
-  const [isCvPreviewOpen, setIsCvPreviewOpen] = useState(false)
+  const [activePreviewDoc, setActivePreviewDoc] = useState<PreviewDocKey | null>(null)
   const [mounted, setMounted] = useState(false)
-  const [cvPages, setCvPages] = useState<string[]>([])
-  const [isLoadingCv, setIsLoadingCv] = useState(false)
-  const [cvRenderFailed, setCvRenderFailed] = useState(false)
+  const [pagesByDoc, setPagesByDoc] = useState<Partial<Record<PreviewDocKey, string[]>>>({})
+  const [isLoadingDoc, setIsLoadingDoc] = useState(false)
+  const [renderFailedByDoc, setRenderFailedByDoc] = useState<Partial<Record<PreviewDocKey, boolean>>>({})
   const [portraitSrc, setPortraitSrc] = useState("/OUENNUPHEA-3D.jpg")
   const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([])
 
@@ -199,12 +229,17 @@ export default function Hero() {
     setMounted(true)
   }, [])
 
+  const activeDocConfig = activePreviewDoc ? PREVIEW_DOCUMENTS[activePreviewDoc] : null
+  const activeDocPages = activePreviewDoc ? pagesByDoc[activePreviewDoc] ?? [] : []
+  const activeDocRenderFailed = activePreviewDoc ? Boolean(renderFailedByDoc[activePreviewDoc]) : false
+  const docSlideDirection = activePreviewDoc === "cover-letter" ? 1 : -1
+
   useEffect(() => {
-    if (!isCvPreviewOpen) return
+    if (!activePreviewDoc) return
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setIsCvPreviewOpen(false)
+        setActivePreviewDoc(null)
       }
     }
 
@@ -218,18 +253,26 @@ export default function Hero() {
       delete document.body.dataset.cvModalOpen
       window.removeEventListener("keydown", handleKeyDown)
     }
-  }, [isCvPreviewOpen])
+  }, [activePreviewDoc])
 
   useEffect(() => {
-    if (!isCvPreviewOpen || cvPages.length > 0 || cvRenderFailed) return
+    if (!activePreviewDoc) return
+    const existingPages = pagesByDoc[activePreviewDoc]
+    const hasFailed = renderFailedByDoc[activePreviewDoc]
+    if ((existingPages && existingPages.length > 0) || hasFailed) {
+      setIsLoadingDoc(false)
+      return
+    }
 
     let isCancelled = false
-    setIsLoadingCv(true)
+    const docKey = activePreviewDoc
+    const docUrl = PREVIEW_DOCUMENTS[docKey].url
+    setIsLoadingDoc(true)
 
     const renderPdfToImages = async () => {
       try {
         const pdfjsLib = await loadPdfJs()
-        const loadingTask = pdfjsLib.getDocument(encodeURI(CV_PDF_URL))
+        const loadingTask = pdfjsLib.getDocument(encodeURI(docUrl))
         const pdf = await loadingTask.promise
         const renderedPages: string[] = []
 
@@ -256,14 +299,14 @@ export default function Hero() {
         }
 
         if (!isCancelled) {
-          setCvPages(renderedPages)
-          setIsLoadingCv(false)
+          setPagesByDoc((prev) => ({ ...prev, [docKey]: renderedPages }))
+          setIsLoadingDoc(false)
         }
       } catch (error) {
-        console.error("Failed to render CV preview:", error)
+        console.error(`Failed to render ${docKey} preview:`, error)
         if (!isCancelled) {
-          setCvRenderFailed(true)
-          setIsLoadingCv(false)
+          setRenderFailedByDoc((prev) => ({ ...prev, [docKey]: true }))
+          setIsLoadingDoc(false)
         }
       }
     }
@@ -273,7 +316,7 @@ export default function Hero() {
     return () => {
       isCancelled = true
     }
-  }, [isCvPreviewOpen, cvPages.length, cvRenderFailed])
+  }, [activePreviewDoc, pagesByDoc, renderFailedByDoc])
 
   const handleShare = async () => {
     const shareData = {
@@ -370,8 +413,16 @@ export default function Hero() {
                   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
-              className="flex flex-wrap items-center gap-3"
+              className="relative isolate flex flex-wrap items-center gap-3"
             >
+              {/* Colorful blobs behind the buttons so the liquid glass has something to bend */}
+              <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10">
+                <div className="absolute left-[11%] -top-5 h-32 w-52 bg-[radial-gradient(closest-side,rgba(56,189,248,0.75)_0%,rgba(59,130,246,0.45)_45%,transparent_100%)]" />
+                <div className="absolute left-[35%] top-0 h-28 w-48 bg-[radial-gradient(closest-side,rgba(232,121,249,0.65)_0%,rgba(251,113,133,0.45)_45%,transparent_100%)]" />
+                <div className="absolute left-[57%] -top-7 h-32 w-48 bg-[radial-gradient(closest-side,rgba(252,211,77,0.75)_0%,rgba(251,146,60,0.4)_45%,transparent_100%)]" />
+                <div className="absolute -left-3 top-8 h-28 w-44 bg-[radial-gradient(closest-side,rgba(110,231,183,0.65)_0%,rgba(45,212,191,0.4)_45%,transparent_100%)]" />
+                <div className="absolute left-[75%] top-2 h-28 w-40 bg-[radial-gradient(closest-side,rgba(129,140,248,0.65)_0%,rgba(167,139,250,0.4)_45%,transparent_100%)]" />
+              </div>
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-all duration-200 shadow-md shadow-black/10 hover:shadow-lg active:scale-[0.98]"
@@ -380,30 +431,43 @@ export default function Hero() {
                 <ArrowRight size={15} />
               </a>
 
-              <a
+              <LiquidGlass
+                as="a"
                 href="#projects"
-                className="glass-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-foreground active:scale-[0.98]"
+                className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-foreground"
               >
                 View Projects
-              </a>
+              </LiquidGlass>
 
-              <button
+              <LiquidGlass
+                as="button"
                 type="button"
-                onClick={() => setIsCvPreviewOpen(true)}
-                className="glass-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground active:scale-[0.98]"
+                onClick={() => setActivePreviewDoc("cv")}
+                className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
               >
                 <Eye size={15} />
                 Preview CV
-              </button>
+              </LiquidGlass>
 
-              <button
+              <LiquidGlass
+                as="button"
+                type="button"
+                onClick={() => setActivePreviewDoc("cover-letter")}
+                className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                <FileText size={15} />
+                Cover Letter
+              </LiquidGlass>
+
+              <LiquidGlass
+                as="button"
                 onClick={handleShare}
-                className="glass-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground active:scale-[0.98]"
+                className="liquid-glass-hover inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
                 aria-label="Share portfolio"
               >
                 {copied ? <Check size={15} className="text-emerald-500" /> : <Share2 size={15} />}
                 {copied ? "Copied!" : "Share"}
-              </button>
+              </LiquidGlass>
             </motion.div>
           </motion.div>
 
@@ -517,7 +581,7 @@ export default function Hero() {
       {mounted &&
         createPortal(
           <AnimatePresence>
-            {isCvPreviewOpen && (
+            {activePreviewDoc && activeDocConfig && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -528,10 +592,10 @@ export default function Hero() {
                   background:
                     "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.98) 6%, rgba(255,255,255,0.9) 14%, rgba(255,255,255,0.78) 28%, rgba(255,255,255,0.78) 72%, rgba(255,255,255,0.9) 86%, rgba(255,255,255,0.98) 94%, #ffffff 100%)",
                 }}
-                onClick={() => setIsCvPreviewOpen(false)}
+                onClick={() => setActivePreviewDoc(null)}
                 role="dialog"
                 aria-modal="true"
-                aria-labelledby="cv-preview-title"
+                aria-labelledby="document-preview-title"
               >
                 <motion.div
                   initial={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -542,16 +606,62 @@ export default function Hero() {
                   onClick={(event) => event.stopPropagation()}
                 >
                   <div className="flex shrink-0 items-center justify-between gap-2 border-b border-neutral-200/80 bg-white px-4 py-3 sm:px-6 sm:py-3.5">
-                    <h2
-                      id="cv-preview-title"
-                      className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground sm:text-base"
-                    >
-                      Oeun Nuphea — CV
-                    </h2>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <div className="hidden min-w-0 flex-1 overflow-hidden sm:block">
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.h2
+                            key={activePreviewDoc}
+                            id="document-preview-title"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                            className="truncate text-sm font-semibold text-foreground sm:text-base"
+                          >
+                            {activeDocConfig.title}
+                          </motion.h2>
+                        </AnimatePresence>
+                      </div>
+
+                      <div
+                        className="inline-flex shrink-0 items-center rounded-full border border-neutral-200/90 bg-neutral-100/80 p-0.5"
+                        role="tablist"
+                        aria-label="Document type"
+                      >
+                        {(Object.keys(PREVIEW_DOCUMENTS) as PreviewDocKey[]).map((docKey) => {
+                          const isSelected = activePreviewDoc === docKey
+                          return (
+                            <button
+                              key={docKey}
+                              type="button"
+                              role="tab"
+                              aria-selected={isSelected}
+                              onClick={() => setActivePreviewDoc(docKey)}
+                              className={`relative rounded-full px-3.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                                isSelected
+                                  ? "text-foreground"
+                                  : "text-muted-foreground hover:text-foreground"
+                              }`}
+                            >
+                              {isSelected && (
+                                <motion.span
+                                  layoutId="doc-preview-tab-pill"
+                                  transition={{ type: "spring", stiffness: 460, damping: 32 }}
+                                  className="absolute inset-0 rounded-full bg-white shadow-sm"
+                                />
+                              )}
+                              <span className="relative z-10">
+                                {PREVIEW_DOCUMENTS[docKey].label}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
 
                     <div className="flex shrink-0 items-center gap-2">
                       <a
-                        href={CV_PDF_URL}
+                        href={activeDocConfig.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="glass-button hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground sm:inline-flex"
@@ -561,53 +671,67 @@ export default function Hero() {
                       </a>
 
                       <a
-                        href={CV_PDF_URL}
-                        download="OEUN NUPHEA.pdf"
+                        href={activeDocConfig.url}
+                        download={activeDocConfig.downloadName}
                         className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
                       >
                         <Download size={14} className="shrink-0" />
-                        <span>Download CV</span>
+                        <span>{activeDocConfig.downloadLabel}</span>
                       </a>
 
                       <button
                         type="button"
-                        onClick={() => setIsCvPreviewOpen(false)}
+                        onClick={() => setActivePreviewDoc(null)}
                         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100/80 text-muted-foreground transition-colors hover:bg-neutral-200/80 hover:text-foreground"
-                        aria-label="Close CV preview"
+                        aria-label="Close document preview"
                       >
                         <X size={16} />
                       </button>
                     </div>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto bg-neutral-100 p-2.5 sm:p-6">
-                    {isLoadingCv && (
-                      <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
-                        <Loader2 size={24} className="animate-spin text-foreground" />
-                        <p className="text-xs font-medium">Loading CV preview...</p>
-                      </div>
-                    )}
+                  <div className="flex-1 overflow-y-auto overflow-x-hidden bg-neutral-100 p-2.5 sm:p-6">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={activePreviewDoc}
+                        initial={{ opacity: 0, x: docSlideDirection * 28, scale: 0.985 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: docSlideDirection * -28, scale: 0.985 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        className="h-full"
+                      >
+                        {isLoadingDoc && (
+                          <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
+                            <Loader2 size={24} className="animate-spin text-foreground" />
+                            <p className="text-xs font-medium">{activeDocConfig.loadingLabel}</p>
+                          </div>
+                        )}
 
-                    {!isLoadingCv && cvPages.length > 0 && (
-                      <div className="mx-auto flex max-w-3xl flex-col gap-4">
-                        {cvPages.map((pageDataUrl, index) => (
-                          <img
-                            key={`cv-page-${index + 1}`}
-                            src={pageDataUrl}
-                            alt={`Oeun Nuphea CV Page ${index + 1}`}
-                            className="h-auto w-full rounded-xl bg-white shadow-md"
+                        {!isLoadingDoc && activeDocPages.length > 0 && (
+                          <div className="mx-auto flex max-w-3xl flex-col gap-4">
+                            {activeDocPages.map((pageDataUrl, index) => (
+                              <motion.img
+                                key={`${activePreviewDoc}-page-${index + 1}`}
+                                src={pageDataUrl}
+                                alt={`${activeDocConfig.title} Page ${index + 1}`}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.25, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                                className="h-auto w-full rounded-xl bg-white shadow-md"
+                              />
+                            ))}
+                          </div>
+                        )}
+
+                        {!isLoadingDoc && activeDocRenderFailed && (
+                          <iframe
+                            src={activeDocConfig.url}
+                            title={`${activeDocConfig.title} Preview`}
+                            className="h-full w-full rounded-xl border-0 bg-white"
                           />
-                        ))}
-                      </div>
-                    )}
-
-                    {!isLoadingCv && cvRenderFailed && (
-                      <iframe
-                        src={CV_PDF_URL}
-                        title="Oeun Nuphea CV Preview"
-                        className="h-full w-full rounded-xl border-0 bg-white"
-                      />
-                    )}
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
                 </motion.div>
               </motion.div>

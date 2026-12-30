@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 
 const buildAreas = [
   {
@@ -31,12 +32,14 @@ export default function About() {
       <div className="mx-auto max-w-5xl">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-start">
           {/* Left Side: Bio */}
-          <motion.div
+          <LiquidGlass
+            as={motion.div}
+            {...panelGlass}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-panel p-6 sm:p-8 rounded-3xl space-y-6"
+            className="liquid-glass-lift p-6 sm:p-8 rounded-3xl space-y-6"
           >
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -54,7 +57,7 @@ export default function About() {
                 Familiar with CI/CD pipelines, containerized deployment with Docker, and backend system integration. Passionate about writing maintainable code, self-development, and collaborating with cross-functional teams to solve technical challenges.
               </p>
             </div>
-          </motion.div>
+          </LiquidGlass>
 
           {/* Right Side: Areas of Expertise */}
           <div className="space-y-6">
@@ -87,7 +90,10 @@ export default function About() {
               className="space-y-3"
             >
               {buildAreas.map((area, index) => (
-                <motion.div
+                <LiquidGlass
+                  as={motion.div}
+                  {...panelGlass}
+                  bezel={16}
                   key={area.title}
                   variants={{
                     hidden: { opacity: 0, y: 20 },
@@ -97,7 +103,7 @@ export default function About() {
                       transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
-                  className="glass-panel group p-4 sm:p-5 rounded-2xl flex gap-4 items-start transition-colors duration-300 hover:bg-white/85 hover:shadow-lg"
+                  className="liquid-glass-lift group p-4 sm:p-5 rounded-2xl flex gap-4 items-start"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 border border-white text-xs font-bold text-foreground shadow-sm">
                     0{index + 1}
@@ -110,7 +116,7 @@ export default function About() {
                       {area.description}
                     </p>
                   </div>
-                </motion.div>
+                </LiquidGlass>
               ))}
             </motion.div>
           </div>

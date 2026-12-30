@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 
 const stackGroups = [
   {
@@ -73,7 +74,9 @@ export default function Skills() {
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           {stackGroups.map((group) => (
-            <motion.div
+            <LiquidGlass
+              as={motion.div}
+              {...panelGlass}
               key={group.category}
               variants={{
                 hidden: { opacity: 0, y: 20 },
@@ -83,7 +86,7 @@ export default function Skills() {
                   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.04 },
                 },
               }}
-              className="glass-panel p-6 rounded-3xl space-y-4 hover:bg-white/80 transition-colors duration-300"
+              className="liquid-glass-lift p-6 rounded-3xl space-y-4"
             >
               <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 {group.category}
@@ -100,13 +103,13 @@ export default function Skills() {
                         transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                       },
                     }}
-                    className="glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-foreground transition-colors duration-200 hover:bg-white/90 shadow-sm"
+                    className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
                   >
                     {skill}
                   </motion.span>
                 ))}
               </div>
-            </motion.div>
+            </LiquidGlass>
           ))}
         </motion.div>
 
@@ -125,7 +128,9 @@ export default function Skills() {
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           {/* Soft Skills */}
-          <motion.div
+          <LiquidGlass
+            as={motion.div}
+            {...panelGlass}
             variants={{
               hidden: { opacity: 0, y: 20 },
               visible: {
@@ -134,7 +139,7 @@ export default function Skills() {
                 transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.04 },
               },
             }}
-            className="glass-panel p-6 rounded-3xl space-y-4 hover:bg-white/80 transition-colors duration-300"
+            className="liquid-glass-lift p-6 rounded-3xl space-y-4"
           >
             <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Soft Skills
@@ -151,16 +156,18 @@ export default function Skills() {
                       transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
-                  className="glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-foreground transition-colors duration-200 hover:bg-white/90 shadow-sm"
+                  className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-foreground"
                 >
                   {skill}
                 </motion.span>
               ))}
             </div>
-          </motion.div>
+          </LiquidGlass>
 
           {/* Languages */}
-          <motion.div
+          <LiquidGlass
+            as={motion.div}
+            {...panelGlass}
             variants={{
               hidden: { opacity: 0, y: 20 },
               visible: {
@@ -169,7 +176,7 @@ export default function Skills() {
                 transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
               },
             }}
-            className="glass-panel p-6 rounded-3xl space-y-4 hover:bg-white/80 transition-colors duration-300"
+            className="liquid-glass-lift p-6 rounded-3xl space-y-4"
           >
             <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Languages
@@ -178,14 +185,14 @@ export default function Skills() {
               {languages.map((lang) => (
                 <div
                   key={lang.language}
-                  className="rounded-2xl border border-white/60 bg-white/40 p-3.5 shadow-sm space-y-0.5 transition-colors hover:bg-white/70"
+                  className="liquid-glass rounded-2xl p-3.5 space-y-0.5"
                 >
                   <p className="text-sm font-semibold text-foreground">{lang.language}</p>
                   <p className="text-xs font-medium text-muted-foreground">{lang.level}</p>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </LiquidGlass>
         </motion.div>
       </div>
     </section>

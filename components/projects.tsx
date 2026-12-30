@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Github, ExternalLink, Package } from "lucide-react"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 
 interface Project {
   title: string
@@ -117,7 +118,9 @@ export default function Projects() {
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
       >
         {projects.map((project) => (
-          <motion.article
+          <LiquidGlass
+            as={motion.article}
+            {...panelGlass}
             key={project.title}
             variants={{
               hidden: { opacity: 0, y: 24 },
@@ -127,12 +130,12 @@ export default function Projects() {
                 transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
               },
             }}
-            className="glass-panel group flex flex-col rounded-3xl overflow-hidden transition-colors duration-300 hover:bg-white/85 hover:shadow-xl"
+            className="liquid-glass-lift group flex flex-col rounded-3xl overflow-hidden"
           >
             <div className="flex flex-1 flex-col p-6 sm:p-7 space-y-5">
               <div className="space-y-3">
                 <div>
-                  <span className="glass-pill inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full mb-2">
+                  <span className="liquid-glass inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full mb-2">
                     {project.category}
                   </span>
                   <h4 className="text-lg font-bold text-foreground">
@@ -159,7 +162,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="glass-pill rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                      className="liquid-glass rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground"
                     >
                       {tech}
                     </span>
@@ -172,7 +175,7 @@ export default function Projects() {
                       href={project.codeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="glass-button inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground hover:bg-white active:scale-95"
+                      className="liquid-glass liquid-glass-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground"
                     >
                       <Github size={13} />
                       Source Code
@@ -183,7 +186,7 @@ export default function Projects() {
                       href={project.npmUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="glass-button inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-white active:scale-95"
+                      className="liquid-glass liquid-glass-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
                       <Package size={13} />
                       NPM Package
@@ -194,7 +197,7 @@ export default function Projects() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="glass-button inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-white active:scale-95"
+                      className="liquid-glass liquid-glass-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
                       <ExternalLink size={13} />
                       Live Demo
@@ -203,7 +206,7 @@ export default function Projects() {
                 </div>
               </div>
             </div>
-          </motion.article>
+          </LiquidGlass>
         ))}
       </motion.div>
     </div>

@@ -106,6 +106,137 @@
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Liquid glass (Apple style): near-clear lens, glossy top sheen, bright gradient rim.
+   Use with a rounded-* class. Sets position: relative, so do not combine with absolute/fixed
+   positioning on the same element; wrap it instead.
+   liquid-glass-refract adds the header's SVG refraction (Chromium only, header must be on the page). */
+@utility liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.26) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  backdrop-filter: blur(12px) saturate(200%) brightness(1.05);
+  border: 0;
+  box-shadow:
+    0 12px 30px -10px rgba(15, 23, 42, 0.22),
+    0 3px 8px -2px rgba(15, 23, 42, 0.08),
+    0 0 0 0.5px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 14px -10px rgba(99, 102, 241, 0.18),
+    inset 4px 0 8px -6px rgba(56, 189, 248, 0.35),
+    inset -4px 0 8px -6px rgba(168, 85, 247, 0.35);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Bright specular rim: strong top-left, fading, catching again bottom-right */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.35) 30%,
+      rgba(255, 255, 255, 0.08) 55%,
+      rgba(255, 255, 255, 0.45) 85%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Glossy sheen across the top half */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 50% 1px;
+    border-radius: inherit;
+    border-bottom-left-radius: 40% 60%;
+    border-bottom-right-radius: 40% 60%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@utility liquid-glass-refract {
+  /* Safari and Firefox drop this declaration and keep the plain blur. */
+  backdrop-filter: url(#ios-liquid-glass-refraction) blur(3px) saturate(200%) brightness(1.05);
+}
+
+@utility liquid-glass-hover {
+  &:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.2) 55%, rgba(255, 255, 255, 0.32) 100%);
+    box-shadow:
+      0 18px 36px -12px rgba(15, 23, 42, 0.28),
+      0 4px 10px -2px rgba(15, 23, 42, 0.1),
+      0 0 0 0.5px rgba(15, 23, 42, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -10px 16px -10px rgba(99, 102, 241, 0.25),
+      inset 5px 0 9px -6px rgba(56, 189, 248, 0.45),
+      inset -5px 0 9px -6px rgba(168, 85, 247, 0.45);
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+  &:active {
+    transform: scale(0.96);
+    transition-duration: 0.12s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Gentle lift for large glass panels. Uses `translate`, not `transform`, so it does not
+   fight framer-motion's inline transform. */
+@utility liquid-glass-lift {
+  transition:
+    translate 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    translate: 0 -4px;
+    box-shadow:
+      0 24px 48px -16px rgba(15, 23, 42, 0.22),
+      0 6px 14px -4px rgba(15, 23, 42, 0.08),
+      0 0 0 0.5px rgba(15, 23, 42, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -12px 20px -12px rgba(99, 102, 241, 0.22),
+      inset 6px 0 12px -8px rgba(56, 189, 248, 0.4),
+      inset -6px 0 12px -8px rgba(168, 85, 247, 0.4);
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      translate: none;
+    }
+  }
+}
+
+/* Glass inside glass cannot see the page behind its parent, so skip the extra backdrop pass. */
+.liquid-glass .liquid-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 body[data-cv-modal-open="true"] #top .fixed {
   pointer-events: none !important;
 }

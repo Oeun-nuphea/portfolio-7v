@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 import Projects from "@/components/projects"
 
 const experiences = [
@@ -62,7 +63,9 @@ export default function Experience() {
             className="space-y-6"
           >
             {experiences.map((exp) => (
-              <motion.article
+              <LiquidGlass
+                as={motion.article}
+                {...panelGlass}
                 key={exp.title}
                 variants={{
                   hidden: { opacity: 0, y: 24 },
@@ -72,14 +75,14 @@ export default function Experience() {
                     transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
                   },
                 }}
-                className="glass-panel p-6 sm:p-8 rounded-3xl space-y-4 transition-colors duration-300 hover:bg-white/80 hover:shadow-lg"
+                className="liquid-glass-lift p-6 sm:p-8 rounded-3xl space-y-4"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-foreground">{exp.title}</h3>
                     <p className="text-sm font-medium text-muted-foreground">{exp.company}</p>
                   </div>
-                  <span className="glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-muted-foreground sm:shrink-0">
+                  <span className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-muted-foreground sm:shrink-0">
                     {exp.period}
                   </span>
                 </div>
@@ -100,14 +103,14 @@ export default function Experience() {
                     {exp.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="glass-pill rounded-full px-3 py-0.5 text-xs font-medium text-foreground"
+                        className="liquid-glass rounded-full px-3 py-0.5 text-xs font-medium text-foreground"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
                 )}
-              </motion.article>
+              </LiquidGlass>
             ))}
           </motion.div>
         </div>

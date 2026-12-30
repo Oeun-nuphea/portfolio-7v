@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import LiquidGlass, { panelGlass } from "@/components/liquid-glass"
 import { Award } from "lucide-react"
 
 interface EducationItem {
@@ -86,7 +87,9 @@ export default function Education() {
           className="space-y-4"
         >
           {education.map((item) => (
-            <motion.div
+            <LiquidGlass
+              as={motion.div}
+              {...panelGlass}
               key={item.degree}
               variants={{
                 hidden: { opacity: 0, y: 20 },
@@ -96,10 +99,10 @@ export default function Education() {
                   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
-              className="glass-panel p-6 sm:p-7 rounded-3xl grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-4 sm:gap-8 items-start transition-colors duration-300 hover:bg-white/80 hover:shadow-lg"
+              className="liquid-glass-lift p-6 sm:p-7 rounded-3xl grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-4 sm:gap-8 items-start"
             >
               <div className="space-y-1">
-                <span className="glass-pill inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full">
+                <span className="liquid-glass inline-block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground px-2.5 py-0.5 rounded-full">
                   {item.type}
                 </span>
                 <p className="text-xs text-muted-foreground">{item.period}</p>
@@ -110,7 +113,7 @@ export default function Education() {
                 </h3>
                 <p className="text-sm font-medium text-muted-foreground">{item.school}</p>
               </div>
-            </motion.div>
+            </LiquidGlass>
           ))}
         </motion.div>
 
@@ -141,7 +144,9 @@ export default function Education() {
             className="grid grid-cols-1 md:grid-cols-3 gap-4"
           >
             {achievements.map((item) => (
-              <motion.div
+              <LiquidGlass
+                as={motion.div}
+                {...panelGlass}
                 key={item.title}
                 variants={{
                   hidden: { opacity: 0, y: 20 },
@@ -151,10 +156,10 @@ export default function Education() {
                     transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                   },
                 }}
-                className="glass-panel group p-6 rounded-3xl space-y-3 hover:bg-white/80 transition-colors duration-300 flex flex-col justify-between"
+                className="liquid-glass-lift group p-6 rounded-3xl space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/80 border border-white text-foreground shadow-sm">
+                  <div className="liquid-glass flex h-9 w-9 items-center justify-center rounded-xl text-foreground">
                     <Award size={18} />
                   </div>
                   <h4 className="text-sm font-bold text-foreground leading-snug">
@@ -167,7 +172,7 @@ export default function Education() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {item.description}
                 </p>
-              </motion.div>
+              </LiquidGlass>
             ))}
           </motion.div>
         </div>
