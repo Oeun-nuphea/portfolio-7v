@@ -417,7 +417,7 @@ export default function Hero() {
             >
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-sm shadow-black/10 transition-[box-shadow,transform] duration-200 hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/60"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-sm shadow-black/10 transition-shadow duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/60"
               >
                 Get in Touch
                 <ArrowRight size={15} />
@@ -666,7 +666,7 @@ export default function Hero() {
                       <a
                         href={activeDocConfig.url}
                         download={activeDocConfig.downloadName}
-                        className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+                        className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-all duration-200 hover:opacity-90"
                       >
                         <Download size={14} className="shrink-0" />
                         <span>{activeDocConfig.downloadLabel}</span>

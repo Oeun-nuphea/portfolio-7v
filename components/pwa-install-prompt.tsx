@@ -102,7 +102,7 @@ export default function PwaInstallPrompt(): React.ReactNode {
         </button>
         <button
           onClick={handleInstallClick}
-          className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background transition-all duration-200 shadow-sm hover:opacity-90 active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background transition-all duration-200 shadow-sm hover:opacity-90"
         >
           <Download size={13} />
           <span>Install</span>

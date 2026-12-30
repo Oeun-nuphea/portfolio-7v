@@ -70,13 +70,9 @@ export default function Header() {
   )
 
   useEffect(() => {
-    if (isLensActive) {
-      baseScaleX.set(1.18)
-      baseScaleY.set(1.28)
-    } else {
-      baseScaleX.set(1)
-      baseScaleY.set(1)
-    }
+    // No swell on hover: the lens keeps its size.
+    baseScaleX.set(1)
+    baseScaleY.set(1)
   }, [isLensActive, baseScaleX, baseScaleY])
 
   useEffect(() => {
@@ -274,15 +270,8 @@ export default function Header() {
     rawLensLeft.set(metrics.left)
   }
 
-  // Continuous optical magnification as the liquid glass lens hovers/passes over a tab
-  const getTabMagnification = (sectionKey: string): number => {
-    if (!isLensActive) return 1
-    const metrics = getSectionMetrics(sectionKey)
-    const itemCenterX = metrics.left + metrics.width / 2
-    const distance = Math.abs(lensCenterX - itemCenterX)
-    const proximity = Math.max(0, 1 - distance / (metrics.width * 0.9))
-    return 1 + proximity * 0.16
-  }
+  // Tabs keep their size on hover (no magnification).
+  const getTabMagnification = (_sectionKey: string): number => 1
 
   useEffect(() => {
     let lastScrollY = window.scrollY

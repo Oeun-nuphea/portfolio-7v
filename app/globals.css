@@ -165,7 +165,6 @@
 
 @utility liquid-glass-hover {
   &:hover {
-    transform: translateY(-1px);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 100%);
     box-shadow:
       0 12px 28px -12px rgba(15, 23, 42, 0.22),
@@ -176,40 +175,22 @@
   &:hover::after {
     opacity: 0.9;
   }
-  &:active {
-    transform: translateY(0) scale(0.98);
-    transition-duration: 0.1s;
-  }
   &:focus-visible {
     outline: 2px solid rgb(15 23 42 / 0.6);
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    &:hover,
-    &:active {
-      transform: none;
-    }
-  }
 }
 
-/* Gentle lift for large glass panels. Uses `translate`, not `transform`, so it does not
-   fight framer-motion's inline transform. */
+/* Hover highlight for large glass panels: shadow only, no movement or scaling. */
 @utility liquid-glass-lift {
   transition:
-    translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   &:hover {
-    translate: 0 -2px;
     box-shadow:
       0 20px 40px -20px rgba(15, 23, 42, 0.2),
       0 2px 6px rgba(15, 23, 42, 0.05),
       0 0 0 1px rgba(15, 23, 42, 0.07),
       inset 0 1px 0 rgba(255, 255, 255, 1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    &:hover {
-      translate: none;
-    }
   }
 }
 
